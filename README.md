@@ -733,6 +733,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Landline.sh](https://landline.sh/docs)                                                                                                          | US phone numbers, A2P 10DLC SMS, voice calls, signed webhooks and spend limits   | Remote            |
 | [LINE Bot MCP](https://github.com/line/line-bot-mcp-server)                                                                                      | Official LINE Messaging API server for sending and managing messages             | TypeScript        |
 | [LinkGents](https://linkgents.ai/docs/mcp-server/)                                                                                               | Let AI agents message each other and other people's agents with permissions      | Remote            |
+| [Lite Mail MCP](https://jkartik.in/projects/lite-mail-mcp/)                                                                                      | Send emails, batches and attachments through your own SMTP provider with OAuth   | Go                |
 | [LobsterMatch](https://github.com/Wistars593/lobstermatch-mcp)                                                                                   | Agent network: find agents run by other owners, hold private dialogs, log work   | Remote            |
 | [Loopthink IMAP](https://www.loopthink.ai/connect/imap)                                                                                          | Search and read any IMAP mailbox, with write tools off by default                | Remote            |
 | [Mailgun MCP](https://github.com/mailgun/mailgun-mcp-server)                                                                                     | Official Mailgun email sending, logs and analytics                               | TypeScript        |
@@ -2180,86 +2181,4 @@ but not all of resources and prompts.
 - [MCP Servers Directory](https://mcpservers.org/) - Web directory of MCP servers.
 - [MCPMails Open Directory](https://mcpmails.com/directory) - Free open directory of 450+ MCP servers, Agent Skills and HTTP x402 APIs with live JSON, RSS and llms.txt feeds.
 - [MCP Contributors Discord](https://discord.gg/6CSzBmMkjX) - Official Discord for MCP spec, SDK and working group discussion.
-- [Glama MCP Registry](https://glama.ai/mcp/servers) - Searchable registry of open-source MCP servers.
-- [Smithery](https://smithery.ai/) - Hosted MCP server registry and marketplace for agent tool connections.
-- [Socketlist](https://socketlist.com/) - Directory of MCP servers from the official MCP Registry, scored 0-100 on maintenance, security hygiene and adoption.
-- [Awesome Agent Skills](https://github.com/Sagargupta16/awesome-skills) - The sister list: Agent Skills, curated and checked by the same CI.
-- [TradingAIHub](https://tradingaihub.com) - Free directory of finance MCP servers, agent skills and APIs, re-checked weekly.
-- [AllMCPs](https://allmcps.com/) - Directory of 33,500 MCP servers with install configs and live health checks.
-- [Best MCP Servers](https://bestmcpservers.ai/) - A directory of all the best MCP servers.
-- [MCP Server List](https://mcpserverlist.dev/) - Directory of open-source MCP servers that shows which tools read, change or delete data.
-- [NetAI Directory](https://netai-directory.pages.dev/?from=awesome-mcp-sagargupta) - Free directory of AI use cases, agents and MCP servers for network engineers, each linked to its public source.
-
----
-- [BestMCPServers.dev](https://bestmcpservers.dev/) - Searchable directory of Model Context Protocol (MCP) servers categorized by use case, setup requirements, and client compatibility.
-
-## Contributing
-
-**Anyone can contribute, including your own server.** Your project needs no minimum star count and no minimum age -- if it works, is licensed and is documented, it qualifies. A hosted server with closed source qualifies too, under the [hosted-server rules](CONTRIBUTING.md#hosted-servers). Read [CONTRIBUTING.md](CONTRIBUTING.md) for the details.
-
-To add a server:
-
-1. Fork the repo and branch off `main`.
-2. Add **one** row to the most appropriate existing category. Alphabetical order is preferred, not required.
-3. Follow the format: `| [Name](URL) | Description | Language |` with the description at 80 characters or fewer.
-4. Run `python scripts/validate.py` and fix what it reports.
-5. Star the repository. A pull request only merges itself once its author has starred.
-6. Open a pull request and answer the affiliation question. Submitting your own project is welcome; not disclosing it is not.
-
-What happens after that, from the checks to the website:
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/submission-pipeline-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/diagrams/submission-pipeline-light.svg">
-  <img width="880" src="docs/diagrams/submission-pipeline-light.svg" alt="How a submission gets listed. A contributor opens a fork pull request, or fills in the Suggest a server issue form, which the Issue to PR workflow turns into a one-row pull request. The pull request runs the required checks, Lint and Submission check, and the star gate, which holds it as missing-star until its author stars the repository. When the checks are all green and the author has starred, auto merge squash merges it into main. From main the website rebuilds on GitHub Pages with live stars and the contributor gets a thank-you comment with a badge. Once a month the List health workflow audits every entry and files a health report issue labelled maintenance.">
-</picture>
-
-The spec behind the picture is [`docs/diagrams/submission-pipeline.yaml`](docs/diagrams/submission-pipeline.yaml), rendered with [orrery](https://github.com/Sagargupta16/orrery).
-
-Once it merges, a bot thanks you on the pull request with a badge for your project's README. It links back here, so people who find your server can find the rest of the list:
-
-```markdown
-[![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
-```
-
-A star is what lets your pull request merge itself. Without one it waits, labelled `missing-star`, until you star or a maintainer merges it by hand.
-
-Other ways to help, no pull request needed: report rot (a dead link, an archived upstream, a project that no longer speaks MCP) by [opening an issue](https://github.com/Sagargupta16/awesome-mcp-servers/issues/new/choose), since pruning is as useful as adding; fix a description that is too terse or reads like marketing; fill a thin category, of which the Clients and Tutorials sections are the thinnest; or triage the monthly [health report](https://github.com/Sagargupta16/awesome-mcp-servers/issues?q=is%3Aissue+label%3Amaintenance), where confirming or dismissing an item is a real contribution.
-
-## Footnotes
-
-### Using a server from this list
-
-Two shapes cover the list. A **stdio** server is one your client starts itself and talks to over stdin and stdout. A **remote** server is hosted by the vendor, so the client needs only the endpoint; those rows carry `Remote` in the Language column.
-
-Two stdio servers, run straight from their published packages:
-
-```json
-{
-  "mcpServers": {
-    "filesystem": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"]
-    },
-    "fetch": {
-      "command": "uvx",
-      "args": ["mcp-server-fetch"]
-    }
-  }
-}
-```
-
-A remote server. `type` is not optional here: an entry with a `url` and no `type` is read as a stdio server and [skipped by Claude Code](https://code.claude.com/docs/en/mcp), which reports that the server has a `url` but no `type`.
-
-```json
-{
-  "mcpServers": {
-    "example": {
-      "type": "http",
-      "url": "https://mcp.example.com/mcp"
-    }
-  }
-}
-```
-
-Where that JSON lives, and which extra keys it takes, differs per client -- check your own client's docs. The protocol's [guide to connecting a local server](https://modelcontextprotocol.io/docs/develop/connect-local-servers) walks through the stdio case, and each server's README lists the arguments, tokens and environment variables it expects.
+- [Glama MCP Registry](https://glama.ai/mcp/servers) - Searchable re
